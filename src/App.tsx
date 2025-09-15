@@ -1,25 +1,26 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import { Layout } from "antd";
+import { FeedbackForm } from "./components/FeedbackForm";
+import { FeedbackTable } from "./components/FeedbackTable";
+import { MetricsWidget } from "./components/Metrics";
+
+const { Header, Content, Footer } = Layout;
 
 function App() {
+  const [refresh, setRefresh] = useState(false);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Layout style={{ minHeight: "100vh" }}>
+      <Header style={{ color: "white", fontSize: 18 }}>Developer Feedback Portal</Header>
+      <Content style={{ padding: 24, maxWidth: 1000, margin: "0 auto" }}>
+        <MetricsWidget />
+        <FeedbackForm onCreated={() => setRefresh(!refresh)} />
+        <FeedbackTable key={String(refresh)} />
+      </Content>
+      <Footer style={{ textAlign: "center" }}>
+        Feedback Portal © {new Date().getFullYear()}
+      </Footer>
+    </Layout>
   );
 }
 
